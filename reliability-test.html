@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dylan Lebiedz, reliability and test</title>
+<meta name="claude:search" content="Engineering portfolio website for a mechanical engineering student. It shows electric aircraft internship work, self-built 3D printers, a tube-frame off-road buggy, a restored lathe, a delivery robot and FEA work, with photos and short write-ups. Aluminium-grey and black layout with an orange accent, like a maker's project log or personal engineering site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5a5f66,#a3a8ae);--line:light-dark(#cfd2d6,#2c2f33);--acc:#ff4f00;--dark:#111214}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.015em}
+h3{font-size:21px}
+p{margin:.6em 0;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-weight:600;margin-right:auto}
+nav .links{display:flex;gap:18px;overflow-x:auto;white-space:nowrap}
+nav a{text-decoration:none;color:var(--mute);padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--acc)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{font-size:clamp(18px,1.8vw,21px);color:var(--mute);margin-top:18px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;border-top:2px solid var(--ink);padding-top:16px}
+.figs b{display:block;font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1}
+.figs span{color:var(--mute);font-size:14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;text-decoration:none;font-weight:500;border:1.5px solid var(--ink)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.heroimg{position:relative}
+.heroimg img{width:100%;aspect-ratio:4/4.3;object-fit:cover;object-position:50% 62%;border-radius:10px}
+.tag{position:absolute;left:14px;bottom:14px;background:var(--dark);color:#fff;font-size:14px;padding:6px 12px;border-radius:5px}
+.tag i{font-style:normal;color:var(--acc)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:36px}
+.sec-head p{color:var(--mute);margin:0}
+.kicker{color:var(--acc);font-weight:500;margin-bottom:10px;display:block}
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+figure{margin:0;position:relative}
+figure img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.box h3{margin-bottom:12px}
+.box ul{margin:0;padding-left:1.1em}
+.box li{margin:.35em 0}
+.box.designed{border-color:var(--acc)}
+.box.designed h3{color:var(--acc)}
+.dark{background:var(--dark);color:#eceef0;--mute:#a3a8ae;--line:#2c2f33;--card:#1b1d20;--ink:#eceef0}
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-block:28px;border-top:1px solid var(--line)}
+.build:first-of-type{border-top:0;padding-top:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pair figure img{aspect-ratio:3/4}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.steps li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.steps li.on{border-color:var(--acc);color:var(--acc)}
+.prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.prints img{aspect-ratio:3/4}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.proj .ph{display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:2px;background:var(--line)}
+.proj .ph img{width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover}
+.proj.wide{grid-column:1/-1}
+@media(max-width:600px){.proj.wide .ph{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.proj .tx{padding:22px 24px 24px}
+.proj .role{font-size:14px;color:var(--acc);font-weight:500;margin-top:6px;display:block}
+.proj .noimg{aspect-ratio:16/7;display:grid;place-items:center;background:var(--dark);color:#a3a8ae;padding:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+.chips li{font-size:13.5px;background:var(--bg);border-radius:4px;padding:3px 9px}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.about h2{grid-column:1/-1;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:9px 0}
+.row span:last-child{color:var(--mute);text-align:right}
+footer{background:var(--acc);color:#fff}
+footer .wrap{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+footer h2{color:#fff}
+footer .ct{display:grid;gap:4px;font-size:17px}
+footer .ct a{color:#fff}
+.draft{background:#fff3c4;color:#3d3200;font-size:14px;text-align:center;padding:8px 16px}
+@media(max-width:860px){
+ .hero .wrap,.sec-head,.split,.build,.grid,.about .wrap{grid-template-columns:minmax(0,1fr)}
+ .heroimg{order:-1}.heroimg img{aspect-ratio:4/3.4}
+ .prints{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gal>*{grid-column:span 12!important}
+}
+.fit{background:var(--acc);color:#fff;--mute:#fff3ea}
+.fit h2{color:#fff;margin-bottom:24px}
+.fitrows{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.5)}
+.fitrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 40px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.5)}
+.fitrow b{font-weight:600;font-size:18px}
+.fitrow span{color:#fff}
+.fitrow a{color:#fff}
+.draft a{margin:0 6px}
+@media(max-width:700px){.fitrow{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>Dylan Lebiedz</b><div class="links"><a href="#aircraft">Aircraft</a><a href="#printers">3D printers</a><a href="#projects">Projects</a><a href="#code">Code and electronics</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band hero"><div class="wrap">
+ <div>
+  <span class="kicker">Portfolio for Formlabs, R&amp;D Reliability/Test Engineer (June 2027 grads)</span><h1>Dylan Lebiedz</h1>
+  <p class="lede">Mechanical engineering senior at the University of Denver, graduating June 2027. I build the rigs and fixtures that prove hardware works, and I have kept machines I built running for years.</p>
+  <div class="figs">
+   <div><b>3.76</b><span>GPA, BSME June 2027</span></div>
+   <div><b>eFlyer 2</b><span>Intern through first flight</span></div>
+   <div><b>2015</b><span>Built my first 3D printer</span></div>
+  </div>
+  <div class="btns"><a class="btn main" href="#printers">See the printer builds</a><a class="btn" href="#contact">Contact</a></div>
+ </div>
+ <div class="heroimg"><img src="img/eflyer-ramp.jpg" alt="Dylan standing in front of the eFlyer 2 electric aircraft, registration N400EF, on the ramp"><span class="tag"><i>Bye Aerospace</i> eFlyer 2, N400EF</span></div>
+</div></header>
+
+<section class="band fit" id="fit"><div class="wrap"><h2>What this role asks for, and where I have done it</h2><div class="fitrows"><div class="fitrow"><b>Build test rigs and fixtures</b><span>Built the eFlyer 2 propulsion test rig and four structural test fixtures, and tested the flaps on fixtures built with the team <a href="#aircraft">See it</a></span></div><div class="fitrow"><b>Hardware that has to work</b><span>Fabricated the thermal-runaway vents for the batteries used in flight <a href="#aircraft">See it</a></span></div><div class="fitrow"><b>Prototype and verify before committing</b><span>Fit-checked a PETG manifold on the Grom before having it made in 316L stainless <a href="#projects">See it</a></span></div><div class="fitrow"><b>Bench testing electronics</b><span>Bench-tested the Speeduino fuel injection system I built for a go-kart before it ran the engine <a href="#projects">See it</a></span></div><div class="fitrow"><b>Know printers from the inside</b><span>Built a Voron 2.4 with CAN bus and rebuilt an Ender 3 with my own direct drive <a href="#printers">See it</a></span></div></div></div></section>
+
+<section class="band" id="aircraft" style="background:var(--card)"><div class="wrap">
+ <div class="sec-head">
+  <div><span class="kicker">Mechanical engineering intern, Bye Aerospace, Feb 2026 to present</span><h2>Designing, building and assembling an all-electric airplane</h2></div>
+  <p>I worked on the eFlyer 2 two-seat electric trainer through its first flight and its EAA AirVenture Oshkosh 2026 debut, splitting my time between design work in CAD, fabrication, and assembly and testing of the aircraft itself. I helped assemble it, took the entire aircraft apart for modifications and put it back together, so I know this airplane inside and out.</p>
+ </div>
+ <div class="gal">
+  <figure style="grid-column:span 7"><img src="img/eflyer-hangar.jpg" alt="eFlyer 2 carbon fuselage on stands in the hangar during assembly" style="aspect-ratio:4/3"><figcaption>Fuselage on stands during assembly in the hangar.</figcaption></figure>
+  <figure style="grid-column:span 5"><img src="img/prop-rig.jpg" alt="Truck-mounted propeller and motor test rig in front of hangar doors" style="aspect-ratio:4/4.8"><figcaption>The support truck, carrying the propulsion test rig and the mobile charging and cooling system.</figcaption></figure>
+  <figure style="grid-column:span 4"><img src="img/wheel-adapter.jpg" alt="Machined aluminium propeller mount hub held in a hand" style="aspect-ratio:3/4"><figcaption>Aluminium propeller mount, which I machined.</figcaption></figure>
+  <figure style="grid-column:span 8"><img src="img/weld-duct.jpg" alt="Welded sheet-metal vent duct on a weld-shop table" style="aspect-ratio:8/6;object-position:50% 55%"><figcaption>Welded thermal-runaway vent ducts for the flight batteries, which I fabricated.</figcaption></figure>
+  <figure style="grid-column:span 7"><img src="img/wing-fixture.jpg" alt="eFlyer 2 carbon fuselage mounted on a black steel test fixture in the hangar" style="aspect-ratio:4/3"><figcaption>The fuselage mounted on the wing test fixture.</figcaption></figure>
+  <figure style="grid-column:span 5"><img src="img/fixture-weld.jpg" alt="Welding a square-tube steel test structure in the shop" style="aspect-ratio:4/4.8"><figcaption>Welding one of the test structures I built.</figcaption></figure>
+ </div>
+ <div class="split">
+  <div class="box designed"><h3>What I designed</h3><ul>
+   <li>Battery thermal management system: a mobile chiller with two hose reels and bleed and purge circuits, packaged in the truck bed</li>
+   <li>Thermal duct gaskets</li>
+   <li>DC-DC converter and ballast plate mounts</li>
+   <li>Mobile charging system</li>
+   <li>Inverter cooling for the mobile charger, housed on the support truck</li>
+  </ul></div>
+  <div class="box"><h3>What I built</h3><ul>
+   <li>Propulsion test rig on the support truck, used for runway thrust and motor-cooling tests: I welded the structure, then wired and assembled the rig</li>
+   <li>Mobile charging and cooling system</li>
+   <li>Four structural test fixtures: wing deflection, two for fuselage stress, and flaps. I ran the tests alongside the test engineers</li>
+   <li>Propeller and battery mounts, machined and flying on the aircraft</li>
+   <li>Carbon fiber structure assembly: bond prep, bonding, panel fit-up and bodywork</li>
+   <li>Thermal-runaway vents</li>
+   <li>Main wiring harness, as part of the team</li>
+  </ul></div>
+  <div class="box"><h3>Assembly and test</h3><ul>
+   <li>Assembled many of the aircraft's parts and systems</li>
+   <li>Disassembled the entire aircraft for modifications, then reassembled it</li>
+   <li>Debugged CAN bus issues</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+ <div class="sec-head">
+  <div><span class="kicker">Projects</span><h2>Built in the garage, the weld shop and the classroom</h2></div>
+  <p>Course and personal projects, all my own work unless noted.</p>
+ </div>
+ <div class="grid" id="pgrid"></div>
+</div></section>
+
+<section class="band dark" id="printers"><div class="wrap">
+ <div class="sec-head">
+  <div><span class="kicker">Additive manufacturing</span><h2>I build the printers, then tune them</h2></div>
+  <p>I built my first 3D printer, a OneUp Two kit, in 2015, and I have been building, modifying and tuning printers ever since. That means mechanical assembly, firmware, my own printed upgrades, and turning scan data into printable parts.</p>
+ </div>
+
+ <div class="build">
+  <div class="pair">
+   <figure><img src="img/voron-frame.jpg" alt="Bare black aluminium extrusion frame of a Voron printer on a workbench, with parts laid out"><figcaption>Frame and gantry going together.</figcaption></figure>
+   <figure><img src="img/voron-done.jpg" alt="Finished enclosed Voron printer with red printed parts and a touchscreen"><figcaption>Finished, enclosed and running.</figcaption></figure>
+  </div>
+  <div>
+   <h3>Voron 2.4 build, with a CAN bus upgrade</h3>
+   <ul class="steps"><li>Frame</li><li>Motion</li><li>Toolhead</li><li>Wiring</li><li>Enclosure</li><li class="on">CAN bus</li></ul>
+   <p>A fully enclosed Voron 2.4 CoreXY printer that I built from a kit: extrusion frame, linear rails, belts, printed parts and the flying gantry. After getting it running I added CAN bus, which cuts the toolhead's wiring bundle down to a single cable for power and data.</p>
+   <p>What it taught me: how frame squareness and belt tension show up in a print, and how much of a printer's quality is decided by mechanical assembly before any setting is touched.</p>
+  </div>
+ </div>
+
+ <div class="build">
+  <div class="pair">
+   <figure><img src="img/ender-rebuild.jpg" alt="Ender 3 printer partly disassembled on a table with its bed removed"><figcaption>Torn down for the rebuild.</figcaption></figure>
+   <figure><img src="img/ender-brain.jpg" alt="Ender hotend printing a red brain model on an Ender Extender bed"><figcaption>Printing the MRI brain model on the Extender bed.</figcaption></figure>
+  </div>
+  <div>
+   <h3>Ender 3: my own direct drive, BLTouch, new firmware, bigger bed</h3>
+   <ul class="steps"><li>Bootloader</li><li>Marlin</li><li>BLTouch</li><li class="on">Direct drive</li><li>Extender</li></ul>
+   <p>I flashed a custom bootloader onto the stock control board so I could upgrade its Marlin firmware and add a BLTouch probe for automatic bed leveling. I designed and printed my own direct-drive extruder system for it, and rebuilt it with an Ender Extender kit for a larger frame and bed.</p>
+  </div>
+ </div>
+
+ <div class="prints">
+  <figure><img src="img/brain-print.jpg" alt="Multicolour silk-filament brain model held in a hand"><figcaption>A family member's brain, converted from their MRI scan to an STL and printed for them.</figcaption></figure>
+  <figure><img src="img/ender-print.jpg" alt="Large blue print in progress under the hotend"><figcaption>The Ender at work after its upgrades.</figcaption></figure>
+  <figure><img src="img/clip-print.jpg" alt="White printed U-shaped clip standing on a wooden surface"><figcaption>A prototype I printed for a company that needed a physical model of a rubber part before having it injection molded.</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band" id="code"><div class="wrap">
+ <div class="sec-head">
+  <div><span class="kicker">Code and electronics</span><h2>When the tool I need doesn't exist, I write it</h2></div>
+  <p>Software and electronics I've built on my own, alongside the mechanical work.</p>
+ </div>
+ <div class="grid" id="cgrid"></div>
+</div></section>
+
+<section class="band about" id="about" style="background:var(--card)"><div class="wrap">
+ <h2>About</h2>
+ <div><h3 style="margin-bottom:10px">Education</h3>
+  <div class="row"><span>University of Denver</span><span>BSME, June 2027</span></div>
+  <div class="row"><span>Minors</span><span>Mathematics, Physics</span></div>
+  <div class="row"><span>GPA</span><span>3.76</span></div>
+  <p style="color:var(--mute)">Coursework: heat transfer, machine design, mechanics of materials, dynamics and controls, CAD and FEA, flight mechanics.</p>
+ </div>
+ <div><h3 style="margin-bottom:10px">Software</h3>
+  <ul class="chips" style="margin-top:0"><li>SolidWorks</li><li>SolidWorks Simulation</li><li>Fusion 360</li><li>MATLAB</li><li>Simulink</li><li>Simscape</li><li>PCB design</li></ul>
+  <h3 style="margin:22px 0 10px">Shop</h3>
+  <ul class="chips" style="margin-top:0"><li>Bridgeport mill</li><li>Lathe</li><li>TIG welding</li><li>FDM printing</li><li>Metal 3D printing</li><li>3D scanning</li><li>High-voltage trained</li></ul>
+ </div>
+ <div><h3 style="margin-bottom:10px">Experience</h3>
+  <div class="row"><span>Bye Aerospace</span><span>ME intern, 2026 to present</span></div>
+  <div class="row"><span>Lee Kennedy Co.</span><span>Construction co-op, 2025 to 2026</span></div>
+  <p style="color:var(--mute)">At Lee Kennedy I worked on the renovation of Dartmouth College's Fayerweather Hall in Hanover, NH. I grew up doing construction work.</p>
+ </div>
+</div></section>
+
+
+<footer class="band" id="contact"><div class="wrap">
+ <h2>Let's talk</h2>
+ <div class="ct"><a href="mailto:Dylan.Lebiedz@du.edu">Dylan.Lebiedz@du.edu</a><a href="tel:+16034214553">603-421-4553</a><a href="https://www.linkedin.com/in/Dylan-Lebiedz">linkedin.com/in/Dylan-Lebiedz</a><span>Atkinson, New Hampshire</span></div>
+</div></footer>
+
+<script>
+{
+const P=[
+ {t:"Turbocharged Honda Grom, designed from a 3D scan",r:"Scanned, designed, printed and wired",img:["scan-engine","scan-turbo","turbo-fit","flange-fit"],ar:"3/4",wide:1,
+  d:"I 3D scanned my Grom's engine, brought the scan mesh into Fusion 360, and modeled the turbocharger, manifold and flange directly against the scanned geometry. I printed the prototype manifold in PETG to test-fit it on the bike and check clearances, then had the final manifold printed in 316L stainless steel through Craftcloud. To run the turbo, I programmed a standalone ECU and wired it into the Grom's stock harness.",
+  c:["3D scanning","Fusion 360","PETG prototype","316L metal printing","Standalone ECU"]},
+ {t:"Ninja 600-powered off-road buggy",r:"Built the frame and engine; designed and built the rear suspension",img:["buggy-frame","buggy-engine"],ar:"3/4",
+  d:"I built the steel tube frame at 15. At 18 I modified it for a motorcycle engine: I bought a 2000 Kawasaki Ninja 600, rebuilt its engine and retrofitted it into the frame. For the rear I designed and built an independent suspension using Mazda Miata parts, and converted the Miata's differential drive to a spool with a chain drive from the engine.",
+  c:["Tube frame","Engine rebuild","Suspension design","Chain drive"]},
+ {t:"Fuel-injected go-kart",r:"Built at 16",img:["no2c-board","ignition-bench"],ar:"3/4",
+  d:"I converted a go-kart's Predator 212 engine from a carburetor to electronic fuel injection. I built the Speeduino NO2C engine control board myself, then wired, flashed and tested the system on the bench before it ran the engine.",
+  c:["Speeduino NO2C","Board assembly","Fuel injection","Engine tuning"]},
+ {t:"Nardini lathe restoration",r:"Restored and repainted",img:["lathe-before","lathe-paint","lathe-done"],ar:"3/4",
+  d:"An outdoor-stored Nardini MS-1440E engine lathe brought back to a working machine: disassembled, cleaned, panels spray-painted, then reassembled in the shop.",
+  c:["Machine tools","Disassembly","Refinishing"]},
+ {t:"Aluminum melting furnace",r:"Built with my roommate",img:["furnace"],ar:"3/4",
+  d:"An electric oven converted into a furnace hot enough to melt aluminum cans for casting.",
+  c:["Heating elements","High temperature","Casting"]},
+ {t:"Candle-powered gearbox",r:"Team thermodynamics project",img:["mystery-mech"],ar:"3/4",
+  d:"The challenge: move a quarter more than 10 feet using only the heat of a candle. We used a Peltier device to turn the candle's heat into electricity and drove the quarter through a 3D-printed gearbox with a large gear reduction.",
+  c:["Thermodynamics","Peltier device","Gear reduction","3D-printed gearbox"]},
+ {t:"Pick-and-place robot",r:"Team course project",img:["robot"],ar:"4/3",
+  d:"A small wheeled robot with a front gripper, built for a pick-and-place and obstacle-avoidance challenge: it picks up and places objects and navigates around obstacles with onboard sensors.",
+  c:["Mechatronics","Sensors","Gripper"]},
+ {t:"Engine rebuilds",r:"Done myself",img:["duke790","crankcase"],ar:"3/4",
+  d:"Kawasaki EX250: cut the valve seats with indexable-insert toolholders I designed in SolidWorks, honed the cylinders and resurfaced the head on the Bridgeport. Kawasaki Ninja 600: rebuilt for the buggy. KTM 390 Duke and KTM 790 Duke: full engine rebuilds. Triumph Street Triple 675 R: top-end work, cam timing and valve shims. Mazda RX-8 13B Renesis rotary: teardown, inspection and rebuild in progress, including diagnosing a cracked intake manifold.",
+  c:["EX250","Ninja 600","390 Duke","790 Duke","Street Triple 675 R","RX-8 rotary"]},
+ {t:"Delivery-robot drivetrain",r:"Machine Design project",img:[],wide:1,svg:`<svg viewBox="0 0 640 300" role="img" aria-label="Drivetrain schematic: motor driving a gear reduction onto a keyed shaft on two bearings, with a wheel welded at each end" style="width:100%;height:auto;display:block;background:#111214;font:500 13px Geist,system-ui,sans-serif"><g stroke="#eceef0" stroke-width="2" fill="none"><rect x="70" y="70" width="34" height="150" rx="6" fill="#1d1f22"/><rect x="420" y="70" width="34" height="150" rx="6" fill="#1d1f22"/><line x1="104" y1="145" x2="420" y2="145" stroke-width="6"/><rect x="150" y="130" width="16" height="30" fill="#2c2f33"/><rect x="360" y="130" width="16" height="30" fill="#2c2f33"/><rect x="250" y="85" width="26" height="120" fill="#1d1f22" stroke="#ff4f00"/><rect x="258" y="139" width="10" height="12" fill="#ff4f00" stroke="none"/><rect x="236" y="34" width="54" height="34" rx="4" fill="#1d1f22"/><rect x="255" y="68" width="16" height="17" fill="#1d1f22" stroke="#ff4f00"/></g><g fill="#a3a8ae"><text x="296" y="56">Motor</text><text x="263" y="228" text-anchor="middle" fill="#ff4f00">Gear reduction 1.66 : 1</text><text x="263" y="248" text-anchor="middle">Gear keyed to shaft</text><text x="132" y="182">Bearing</text><text x="342" y="182">Bearing</text><text x="180" y="138">Shaft</text><text x="87" y="275" text-anchor="middle">Wheel, welded</text><text x="437" y="275" text-anchor="middle">Wheel, welded</text></g><g fill="#eceef0"><text x="490" y="60" style="font-weight:600">Worst-case load</text><text x="490" y="84" fill="#a3a8ae">Person standing on it</text><text x="610" y="84" text-anchor="end">200 lb</text><text x="490" y="104" fill="#a3a8ae">Payload</text><text x="610" y="104" text-anchor="end">15 lb</text><text x="490" y="124" fill="#a3a8ae">Robot</text><text x="610" y="124" text-anchor="end">50 lb</text><line x1="490" y1="134" x2="610" y2="134" stroke="#ff4f00" stroke-width="2"/><text x="490" y="154" style="font-weight:600">Design load</text><text x="610" y="154" text-anchor="end" fill="#ff4f00" style="font-weight:600">265 lb</text><text x="490" y="190" fill="#a3a8ae">Wheel radius</text><text x="610" y="190" text-anchor="end">4 in</text><text x="490" y="210" fill="#a3a8ae">Drive force</text><text x="610" y="210" text-anchor="end">146.5 lb</text></g></svg>`,
+  d:"I selected the motor and gear ratio and sized the shaft, keys, bearings and wheels for a delivery robot carrying a 15 lb payload. I designed it for a worst case of 265 lb, which assumes a 200 lb person stands on the robot, checked it with static and fatigue analysis, and worked through the interference fits and key sizing by hand.",
+  c:["Machine design","Fatigue analysis","Key and shaft sizing","Bearing selection"]}
+];
+const C=[
+ {t:"3D scan alignment tool",d:"I couldn't find good software for aligning 3D scans to a coordinate system, so I wrote my own.",c:["3D scanning","Software","Reverse engineering"]},
+ {t:"Six-zone streaming audio system",d:"A Raspberry Pi 5 feeding class-D amplifier boards, streaming music over AirPlay 2 to multiple rooms, with the Pi arbitrating between zones.",c:["Raspberry Pi 5","AirPlay 2","Class-D amps"]},
+ {t:"High-voltage energy storage",d:"A 739 V DC battery pack with a 60 kW three-phase hybrid inverter for a solar storage system.",c:["High voltage","Batteries","Inverters"]},
+ {t:"ESP32 room heat and humidity controller",d:"A temperature and humidity sensor driving two solid-state relays, a heater and a humidifier.",c:["ESP32","Sensors","Relays"]}
+];
+document.getElementById('cgrid').innerHTML=C.map(p=>`<article class="proj"><div class="tx"><h3>${p.t}</h3><p>${p.d}</p><ul class="chips">${p.c.map(c=>`<li>${c}</li>`).join('')}</ul></div></article>`).join('');
+const g=document.getElementById('pgrid');
+g.innerHTML=P.map(p=>`<article class="proj${p.wide?' wide':''}">${p.img.length?`<div class="ph" style="--n:${Math.min(p.img.length,p.wide?4:3)};--ar:${p.ar}">${p.img.map(i=>`<img src="img/${i}.jpg" alt="${p.t}" loading="lazy">`).join('')}</div>`:(p.svg||`<div class="noimg"><b style="font-size:22px;color:#eceef0">${p.ph}</b></div>`)}<div class="tx"><h3>${p.t}</h3><span class="role">${p.r}</span><p>${p.d}</p><ul class="chips">${p.c.map(c=>`<li>${c}</li>`).join('')}</ul></div></article>`).join('');
+}
+</script>
+</body>
+</html>
